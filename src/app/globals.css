@@ -1,26 +1,78 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-dark-gray text-cream font-body antialiased;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 20%, #1a2e1f 35%, #2F4F4F 50%, #1B3A3A 65%, #0f0f0f 80%, #000000 100%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-accent-green via-accent-teal to-accent-orange text-cream px-8 py-4 rounded-xl font-semibold hover:from-accent-orange hover:via-accent-teal hover:to-accent-green transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply bg-glass backdrop-blur-md border border-cream/20 text-cream px-8 py-4 rounded-xl font-semibold hover:bg-glass-dark hover:border-cream/40 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105;
+  }
+  
+  .card {
+    @apply bg-glass backdrop-blur-md border border-cream/10 rounded-2xl p-8 hover:bg-glass-dark hover:border-cream/20 transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .glass-header {
+    @apply bg-glass-dark backdrop-blur-xl border-b border-cream/10 shadow-2xl;
+  }
+  
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  
+  .settings-tab {
+    @apply px-6 py-3 text-sm font-medium text-cream/70 border-b-2 border-transparent hover:text-cream hover:border-cream/30 transition-colors;
+  }
+  
+  .settings-tab.active {
+    @apply text-cream border-orange-red;
+  }
+  
+  .paper-effect {
+    @apply bg-cream/5 backdrop-blur-sm border border-cream/10 rounded-lg;
+  }
+  
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .rotate-x-0 {
+    transform: rotateX(0deg);
+  }
+  
+  .rotate-x-2 {
+    transform: rotateX(2deg);
+  }
+  
+  .scale-98 {
+    transform: scale(0.98);
+  }
 }

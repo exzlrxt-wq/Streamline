@@ -1,0 +1,200 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id                String              @id @default(uuid())
+  email             String              @unique
+  name              String?
+  password          String?
+  image             String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  stripeCustomerId  String?
+  subscription      Subscription?
+  carbonFootprints  CarbonFootprint[]
+  badges            UserBadge[]
+  teams             TeamMember[]
+  offsets           CarbonOffset[]
+  role              Role                @default(USER)
+}
+
+model Subscription {
+  id                String              @id @default(uuid())
+  userId            String              @unique
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeSubscriptionId String?          @unique
+  status            SubscriptionStatus  @default(INACTIVE)
+  plan              Plan                @default(FREE)
+  startDate         DateTime?
+  endDate           DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+}
+
+model CarbonFootprint {
+  id                String              @id @default(uuid())
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category          FootprintCategory
+  amount            Float
+  unit              String              @default("kg")
+  date              DateTime
+  description       String?
+  source            String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+}
+
+model Badge {
+  id                String              @id @default(uuid())
+  name              String              @unique
+  description       String
+  imageUrl          String
+  criteria          String
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  users             UserBadge[]
+}
+
+model UserBadge {
+  id                String              @id @default(uuid())
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId           String
+  badge             Badge               @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  earnedAt          DateTime            @default(now())
+
+  @@unique([userId, badgeId])
+}
+
+model Team {
+  id                String              @id @default(uuid())
+  name              String
+  description       String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  members           TeamMember[]
+}
+
+model TeamMember {
+  id                String              @id @default(uuid())
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teamId            String
+  team              Team                @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  role              TeamRole            @default(MEMBER)
+  joinedAt          DateTime            @default(now())
+
+  @@unique([userId, teamId])
+}
+
+model CarbonOffset {
+  id                String              @id @default(uuid())
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId         String
+  project           OffsetProject       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  amount            Float
+  cost              Float
+  status            OffsetStatus        @default(PENDING)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+}
+
+model OffsetProject {
+  id                String              @id @default(uuid())
+  name              String
+  description       String
+  imageUrl          String
+  location          String
+  pricePerTon       Float
+  totalAvailable    Float
+  totalPurchased    Float               @default(0)
+  type              OffsetType
+  verificationStandard String
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  offsets           CarbonOffset[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Plan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  INACTIVE
+  PAST_DUE
+  CANCELED
+  TRIALING
+}
+
+enum TeamRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum FootprintCategory {
+  TRAVEL
+  ENERGY
+  FOOD
+  SHOPPING
+  OTHER
+}
+
+enum OffsetType {
+  RENEWABLE_ENERGY
+  REFORESTATION
+  METHANE_CAPTURE
+  ENERGY_EFFICIENCY
+  OCEAN_CONSERVATION
+  OTHER
+}
+
+enum OffsetStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+// Refresh tokens stored for server-side session management
+model RefreshToken {
+  id          String   @id @default(uuid())
+  token       String   @unique
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revoked     Boolean  @default(false)
+  expiresAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// API keys for programmatic access
+model ApiKey {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  name        String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revoked     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  lastUsedAt  DateTime?
+}

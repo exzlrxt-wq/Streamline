@@ -1,0 +1,33 @@
+{
+  "users": [
+    { "id": "u1", "name": "Alice Johnson", "email": "alice@company.com", "role": "admin" },
+    { "id": "u2", "name": "Mark Rivera", "email": "mark@company.com", "role": "editor" }
+  ],
+  "workflows": [
+    {
+      "id": "w1",
+      "name": "Invoice Auto-Reminder",
+      "status": "active",
+      "last_run": "2025-09-13T10:23:00Z",
+      "steps": 5,
+      "description": "Generates invoice and sends reminder emails + WhatsApp escalation"
+    },
+    {
+      "id": "w2",
+      "name": "New Client Onboarding",
+      "status": "active",
+      "last_run": "2025-09-12T09:00:00Z",
+      "steps": 7,
+      "description": "Collects client info, creates Drive folder, sends welcome email"
+    }
+  ],
+  "invoices": [
+    { "id": "inv-1023", "date": "2025-08-01", "amount": 29, "status": "paid" }
+  ],
+  "analytics": {
+    "actions_this_month": 8520,
+    "success_rate": 97,
+    "revenue": 12340,
+    "hours_saved": 142
+  }
+}
